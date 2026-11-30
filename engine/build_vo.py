@@ -3,6 +3,9 @@ Usage: python3 build_vo.py lines.json OUT_DIR
 lines.json: [{"url":..., "speaker":..., "text":..., "pause":0.3}, ...]
 """
 import json, os, subprocess, sys
+# Optional env: VO_TRIM=1 trims lead/tail silence per line; VO_TEMPO=1.04 speeds lines up slightly.
+TRIM = os.environ.get("VO_TRIM") == "1"
+TEMPO = float(os.environ.get("VO_TEMPO", "1.0"))
 
 lines = json.load(open(sys.argv[1]))
 D = sys.argv[2]
@@ -13,6 +16,15 @@ for i, L in enumerate(lines):
     f = f"{D}/line{i+1:02d}.mp3"
     if not os.path.exists(f) or os.path.getsize(f) < 1000:
         subprocess.run(["curl", "-s", "-f", "-o", f, L["url"]], check=True)
+    if TRIM or TEMPO != 1.0:
+        src, f = f, f"{D}/line{i+1:02d}_t.wav"
+        af = []
+        if TRIM:
+            af.append("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+                      "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse")
+        if TEMPO != 1.0:
+            af.append(f"atempo={TEMPO}")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", ",".join(af), "-ar", "48000", f], check=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                 "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
     pad = L.get("pause", 0.3)
