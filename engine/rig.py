@@ -328,12 +328,13 @@ def draw_person(c, spec, x, y, h, st=None, T=0.0):
             # little sleeve
             draw(c, oval(s * 12.5 * u, -51 * u, 3.6 * u, 3.6 * u), tc if top == 'tee' else spec['top_col'], INK, sw * 0.7)
         elif top in ('jumper', 'blouse', 'plaid', 'cardigan', 'pjs'):
-            # sleeve: thick coloured upper arm
-            pth = poly([(sx, sy), (ex, ey)], False)
+            # sleeve: thick coloured upper arm (whole arm to the wrist with spec['full_sleeve'])
+            pth = poly([(sx, sy), (ex, ey)] + ([(hx2, hy2)] if spec.get('full_sleeve') else []), False)
             c.drawPath(pth, strokep(INK, 5.2 * u + sw * 1.4))
             c.drawPath(pth, strokep(tc, 5.2 * u))
         p = poly([(sx, sy), (ex, ey), (hx2, hy2)], False)
-        c.drawPath(p, strokep(INK, arm_w))
+        if not (spec.get('full_sleeve') and top in ('jumper', 'blouse', 'plaid', 'cardigan', 'pjs')):
+            c.drawPath(p, strokep(INK, arm_w))
         if spec.get('bracelet') and s == 1:
             bx, by = lerp(ex, hx2, 0.8), lerp(ey, hy2, 0.8)
             c.drawCircle(bx, by, 2.6 * u, strokep('#e6ebef', 1.8 * u))

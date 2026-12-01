@@ -64,7 +64,7 @@ Sections below describe the long-form defaults; apply them scaled down to this f
 - [ ] ≥30 frames reviewed across the video incl. hook, climax, end card, every render join.
 - [ ] Mouths move on speech; nobody cut off at frame edge; no floating/overlapping elements; subtitles readable and in sync.
 - [ ] Full decode with no errors; video and audio durations match.
-- [ ] Final mix ~-16 LUFS integrated, true peak < -1.5 dBFS, voice clearly above music.
+- [ ] Final mix ~-14 LUFS integrated (Shorts), true peak < -1.5 dBFS, voice clearly above music.
 - [ ] Nothing from the banned-topics list; IP care respected.
 
 ## 7. Delivery
@@ -78,6 +78,7 @@ Owner uploads manually.
 - 2026-11 — "Two Golds": Barshim & Tamberi share Olympic high-jump gold, Tokyo 2020 (CBC, ESPN/AP, World Athletics, Sky Sports, NBC Olympics). Short scheduled 26 Nov 2026 16:00 Sydney.
 - 2026-12 — "The Paper Crane": Rika Matsuda, age 7, bike crash in Japan; a stranger in a suit taught her to fold an origami crane, 10 years later she found a hidden message inside, "cherish the moment" (NPR/KUOW 7 Oct 2026, Good News Network 9 Oct 2026). Short scheduled 1 Dec 2026 (Sydney).
 - 2026-12 — "Bus Kid and the Bench People": Florida teachers Maren & David Douglass saw a middle-schooler sitting in the dirt at their driveway bus stop, ordered her a bench during David's cancer treatment; thank-you note, "Bus Kid"/"The Bench People" pen pals, little free library, book (Good News Network 31 Oct 2026, Upworthy 16 Nov 2026, via People). Short scheduled 1 Dec 2026 (Sydney).
+- 2026-12 — "The Fair Finish": Iván Fernández Anaya let Abel Mutai win after Mutai stopped short of the line, Burlada cross-country, Spain, 2 Dec 2012; coach Martín Fiz's "better person, not a better athlete" (El País, The World/PRI, CNA, MPR News, The Week). Short scheduled 2 Dec 2026 16:00 Sydney (14th anniversary).
 - Also used on the channel (avoid repeating): Derek Redmond's dad helping him finish the 1992 Olympic 400 m; Oseola McCarty, the washerwoman who saved $150,000 and gave it to strangers' scholarships.
 - (demo only, not published) Jordan Hope gives his shoes to "Mr. Roy", Maricopa AZ.
 

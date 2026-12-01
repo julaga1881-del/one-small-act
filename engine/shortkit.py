@@ -184,7 +184,7 @@ def _wrap2(text, f, maxw):
     return best[1]
 
 
-def draw_caption(c, caps, T, colors, x=500, y=1420, maxw=760, size=60, y_max=1530, pill=True):
+def draw_caption(c, caps, T, colors, x=500, y=1420, maxw=760, size=60, y_max=1530, pill=True, pill_a=0.42):
     """Lower-third Shorts caption: bold, thin outline, soft dark pill; block centred at (x, y), never below y_max,
     max two lines within maxw (keeps clear of the bottom UI band and the right-edge buttons)."""
     for cp in caps:
@@ -205,7 +205,7 @@ def draw_caption(c, caps, T, colors, x=500, y=1420, maxw=760, size=60, y_max=153
             c.translate(x, cy + (1 - a) * 8)
             if pill:
                 bw = max(f.measureText(l) for l in lines) + 44
-                draw(c, rrect(-bw / 2, -bh / 2 - 10, bw, bh + 20, 22), '#000000', None, 0, fa=0.42 * a)
+                draw(c, rrect(-bw / 2, -bh / 2 - 10, bw, bh + 20, 22), '#000000', None, 0, fa=pill_a * a)
             for i, l in enumerate(lines):
                 yy = -bh / 2 + lh * (i + 0.5) + sz * 0.35
                 draw_text(c, l, 0, yy, f, col, 'center', '#0b0b0b', 7, a, a)
