@@ -1,0 +1,85 @@
+{
+ "total_duration": 45.206,
+ "lines": [
+  {
+   "line": 1,
+   "speaker": "NARRATOR",
+   "text": "Thud. Thud. From the ceiling. Like someone bowling.",
+   "start": 0.2,
+   "end": 4.825,
+   "file": "vo/line01_t.wav"
+  },
+  {
+   "line": 2,
+   "speaker": "HEIDI",
+   "text": "I was miserable because I barely got any sleep.",
+   "start": 5.025,
+   "end": 8.334,
+   "file": "vo/line02_t.wav"
+  },
+  {
+   "line": 3,
+   "speaker": "NARRATOR",
+   "text": "Then, at her door, the upstairs neighbor, shaking so hard her recycling spilled.",
+   "start": 8.484,
+   "end": 13.641,
+   "file": "vo/line03_t.wav"
+  },
+  {
+   "line": 4,
+   "speaker": "CAROLE",
+   "text": "Are you my new neighbor? Am I too loud for you?",
+   "start": 13.791,
+   "end": 16.896,
+   "file": "vo/line04_t.wav"
+  },
+  {
+   "line": 5,
+   "speaker": "HEIDI",
+   "text": "This poor lady can barely get down the stairs... That's her walker.",
+   "start": 17.096,
+   "end": 21.455,
+   "file": "vo/line05_t.wav"
+  },
+  {
+   "line": 6,
+   "speaker": "NARRATOR",
+   "text": "Carole had Parkinson's, and lived alone. Her fridge had been broken for years. No working stove.",
+   "start": 21.705,
+   "end": 28.022,
+   "file": "vo/line06_t.wav"
+  },
+  {
+   "line": 7,
+   "speaker": "NARRATOR",
+   "text": "So Heidi cooked, cleaned, and called the landlord. New stove. New fridge.",
+   "start": 28.172,
+   "end": 33.112,
+   "file": "vo/line07_t.wav"
+  },
+  {
+   "line": 8,
+   "speaker": "NARRATOR",
+   "text": "Her posts drew nearly thirty million views. Strangers raised over a hundred thousand dollars.",
+   "start": 33.262,
+   "end": 39.565,
+   "file": "vo/line08_t.wav"
+  },
+  {
+   "line": 9,
+   "speaker": "HEIDI",
+   "text": "Now I got a grandma.",
+   "start": 39.765,
+   "end": 42.221,
+   "file": "vo/line09_t.wav"
+  },
+  {
+   "line": 10,
+   "speaker": "NARRATOR",
+   "text": "All because of the noise she couldn't stand...",
+   "start": 42.471,
+   "end": 45.106,
+   "file": "vo/line10_t.wav"
+  }
+ ]
+}
