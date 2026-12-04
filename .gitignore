@@ -3,3 +3,4 @@ __pycache__/
 stories/*/vo/
 stories/*/qc/
 stories/*/review/
+stories/*/review*/
