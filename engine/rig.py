@@ -284,6 +284,10 @@ def draw_person(c, spec, x, y, h, st=None, T=0.0):
             c.drawRect(skia.Rect.MakeLTRB(-20 * u, -47 * u, 20 * u, -42.5 * u), fillp(spec['trim']))
             for s2 in (-1, 1):
                 c.drawLine(s2 * 10.5 * u, -57 * u, s2 * 13.8 * u, -48 * u, strokep(spec['trim'], 1.6 * u))
+        if spec.get('bib'):  # blank race bib (no number, no text)
+            bx = face * 3.0 * u
+            c.drawPath(rrect(bx - 6.5 * u, -40.5 * u, 13 * u, 9.5 * u, 1.4 * u), fillp('#f4f2ec'))
+            c.drawPath(rrect(bx - 6.5 * u, -40.5 * u, 13 * u, 9.5 * u, 1.4 * u), strokep(INK, 0.5 * u, 0.55))
     c.restore()
     c.drawPath(body, strokep(INK, sw))
     # collar
