@@ -243,8 +243,21 @@ def draw_person(c, spec, x, y, h, st=None, T=0.0):
             c.drawCircle(0, -48 * u + k * 6 * u, 0.8 * u, fillp('#f6eadd'))
     elif top == 'dress':
         c.drawRect(skia.Rect.MakeLTRB(-20 * u, -19 * u, 20 * u, -12 * u), fillp(shade(tc, -0.2)))
-        for k in range(-3, 4):
-            c.drawCircle(k * 4.5 * u, -30 * u + (k % 2) * 4 * u, 0.9 * u, fillp('#ffffff', 0.7))
+        if not spec.get('plain'):
+            for k in range(-3, 4):
+                c.drawCircle(k * 4.5 * u, -30 * u + (k % 2) * 4 * u, 0.9 * u, fillp('#ffffff', 0.7))
+    elif top == 'suit':  # plain jacket over a light shirt: V opening, lapels, two buttons (no badges, no text)
+        inner = spec.get('inner_col', '#f2f2f2')
+        c.drawPath(poly([(-6 * u, -60 * u), (6 * u, -60 * u), (0, -40 * u)]), fillp(inner))
+        if spec.get('tie'):
+            c.drawPath(poly([(-1.2 * u, -56 * u), (1.2 * u, -56 * u), (1.6 * u, -44 * u), (0, -41.5 * u), (-1.6 * u, -44 * u)]),
+                       fillp(spec['tie']))
+        for s2 in (-1, 1):
+            c.drawPath(poly([(s2 * 6 * u, -59 * u), (s2 * 1.5 * u, -45 * u), (s2 * 7 * u, -50 * u)]), fillp(shade(tc, -0.15)))
+            c.drawLine(s2 * 6 * u, -59 * u, 0, -40 * u, strokep(INK, 0.6 * u))
+        c.drawLine(0, -40 * u, 0, -22 * u, strokep(shade(tc, -0.35), 0.6 * u))
+        for k in range(2):
+            c.drawCircle(-1.4 * u, -36 * u + k * 6 * u, 0.8 * u, fillp(shade(tc, 0.3)))
     elif top == 'waistcoat':
         vc = spec['vest_col']
         for s in (-1, 1):
@@ -297,7 +310,7 @@ def draw_person(c, spec, x, y, h, st=None, T=0.0):
                   strokep(spec.get('trim') or shade(tc, -0.25), 1.2 * u))
     elif top in ('jumper', 'tee', 'pjs'):
         draw(c, oval(0, -57.5 * u, 6 * u, 2.2 * u), shade(tc, -0.2), INK, sw * 0.7)
-    elif top in ('plaid', 'cardigan'):
+    elif top in ('plaid', 'cardigan', 'suit'):
         c.drawPath(poly([(-6 * u, -58 * u), (-1 * u, -50 * u), (0, -57 * u), (1 * u, -50 * u), (6 * u, -58 * u)], False),
                    strokep(INK, sw * 0.7))
     elif top == 'blouse':
@@ -331,13 +344,13 @@ def draw_person(c, spec, x, y, h, st=None, T=0.0):
         if top == 'tee' or top == 'waistcoat':
             # little sleeve
             draw(c, oval(s * 12.5 * u, -51 * u, 3.6 * u, 3.6 * u), tc if top == 'tee' else spec['top_col'], INK, sw * 0.7)
-        elif top in ('jumper', 'blouse', 'plaid', 'cardigan', 'pjs'):
+        elif top in ('jumper', 'blouse', 'plaid', 'cardigan', 'pjs', 'suit'):
             # sleeve: thick coloured upper arm (whole arm to the wrist with spec['full_sleeve'])
             pth = poly([(sx, sy), (ex, ey)] + ([(hx2, hy2)] if spec.get('full_sleeve') else []), False)
             c.drawPath(pth, strokep(INK, 5.2 * u + sw * 1.4))
             c.drawPath(pth, strokep(tc, 5.2 * u))
         p = poly([(sx, sy), (ex, ey), (hx2, hy2)], False)
-        if not (spec.get('full_sleeve') and top in ('jumper', 'blouse', 'plaid', 'cardigan', 'pjs')):
+        if not (spec.get('full_sleeve') and top in ('jumper', 'blouse', 'plaid', 'cardigan', 'pjs', 'suit')):
             c.drawPath(p, strokep(INK, arm_w))
         if spec.get('bracelet') and s == 1:
             bx, by = lerp(ex, hx2, 0.8), lerp(ey, hy2, 0.8)
